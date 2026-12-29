@@ -1,0 +1,123 @@
+---
+import qrcode from 'qrcode-generator';
+import { products } from '../data/site';
+
+const { dsService, ciaorder } = products;
+
+// Codice QR vero, disegnato durante la pubblicazione: apre il sito di DS Service.
+const qr = qrcode(0, 'M');
+qr.addData(dsService.url);
+qr.make();
+const n = qr.getModuleCount();
+let qrPath = '';
+for (let y = 0; y < n; y++)
+  for (let x = 0; x < n; x++) if (qr.isDark(y, x)) qrPath += `M${x} ${y}h1v1h-1z`;
+
+const courses = ['Antipasti', 'Primi', 'Secondi', 'Pizze', 'Dolci', 'Vini'];
+const places = [
+  ['Tavolo', '12', 'Ristorante'],
+  ['Ombrellone', '48', 'Stabilimento balneare'],
+  ['Camera', '207', 'Hotel'],
+];
+---
+<section id="soluzioni" aria-labelledby="soluzioni-t">
+  <div class="intro grid">
+    <h2 id="soluzioni-t">Due prodotti, due scopi diversi</h2>
+    <p class="lead">DS Service riguarda il menu: come si presenta e come si aggiorna. Ciaorder riguarda l’ordine: come arriva e come viene gestito. Ognuno ha il proprio sito.</p>
+  </div>
+
+  <article class="ds" aria-labelledby="ds-t">
+    <div class="grid">
+      <div class="copy">
+        <header>
+          <h3 id="ds-t">{dsService.name}</h3>
+          <p lang="en">A THASAN Company</p>
+        </header>
+        <div class="body">
+          <p class="lead">Menu digitali per ristoranti</p>
+          <p>I clienti aprono il menu dal telefono inquadrando un codice QR. Il ristorante ne cura la presentazione e lo tiene aggiornato.</p>
+          <a class="button" href={dsService.url} target="_blank" rel="noopener">Scopri DS Service<span class="sr"> (si apre in una nuova scheda)</span></a>
+        </div>
+      </div>
+      <div class="menu-sheet">
+        <ul aria-hidden="true">{courses.map((c) => <li>{c}</li>)}</ul>
+        <a class="qr" href={dsService.url} target="_blank" rel="noopener">
+          <svg viewBox={`0 0 ${n} ${n}`} shape-rendering="crispEdges" role="img" aria-label="Codice QR che apre dsfabio.com"><path d={qrPath} fill="currentColor" /></svg>
+          <span>Inquadralo: apre {dsService.domain}</span>
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <article class="ciao" aria-labelledby="ciao-t">
+    <div class="grid">
+      <ul class="places" aria-label="Esempi di punti da cui può partire un ordine">
+        {places.map(([place, number, where]) => (
+          <li><span class="where">{where}</span><span class="place">{place} <b>{number}</b></span></li>
+        ))}
+      </ul>
+      <div class="copy">
+        <header>
+          <h3 id="ciao-t">{ciaorder.name}</h3>
+          <p lang="en">A THASAN Company</p>
+        </header>
+        <div class="body">
+          <p class="lead">Piattaforma di ordinazione digitale</p>
+          <p>Per ristoranti, stabilimenti balneari e hotel. È pensata per rendere più semplice ordinare per i clienti e più ordinata la gestione del servizio per chi lavora.</p>
+          <a class="button" href={ciaorder.url} target="_blank" rel="noopener">Scopri Ciaorder<span class="sr"> (si apre in una nuova scheda)</span></a>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<style>
+  @font-face {
+    font-family: 'Bodoni Menu';
+    src: url('../fonts/bodoni-menu.woff2') format('woff2');
+    font-style: italic;
+    font-display: swap;
+  }
+
+  .intro { padding-block: var(--section) clamp(3rem, 6vw, 6rem); row-gap: 2rem; }
+  article .grid { row-gap: 3.5rem; padding-block: clamp(3.5rem, 7vw, 7rem); }
+  .copy { display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; }
+  h3 { font-size: var(--t-title); line-height: 1; letter-spacing: -0.035em; }
+  header p { margin-top: 0.75rem; font-size: var(--t-small); }
+  .body { display: grid; justify-items: start; gap: 1rem; max-width: 30rem; }
+  .body .lead { font-weight: 500; }
+  .button { margin-top: 1rem; }
+
+  /* DS Service: la carta del ristorante */
+  .ds { background: var(--white); color: #111c2b; }
+  .ds .button { background: #111c2b; color: var(--white); }
+  .ds .button:hover { background: #2563eb; }
+  .menu-sheet { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 1.5rem; }
+  .menu-sheet ul { font: italic 400 clamp(2.5rem, 6.1vw, 6.25rem) / 1.04 'Bodoni Menu', 'Bodoni 72', Georgia, serif; letter-spacing: -0.02em; }
+  .qr { display: grid; gap: 0.75rem; width: clamp(7.5rem, 13vw, 11.5rem); font-size: 0.875rem; line-height: 1.35; text-decoration: none; }
+  .qr svg { width: 100%; }
+  .qr:hover span { text-decoration: underline; text-underline-offset: 0.25em; }
+
+  /* Ciaorder: da dove arriva l'ordine */
+  .ciao { background: var(--graphite); color: var(--paper); }
+  .ciao .button { background: var(--paper); color: var(--graphite); }
+  .ciao .button:hover { background: var(--signal); color: var(--white); }
+  .ciao :focus-visible { outline-color: var(--paper); }
+  .places li { padding-block: clamp(1rem, 1.6vw, 1.5rem) clamp(0.75rem, 1.2vw, 1.1rem); border-top: 1px solid #5c5d5a; }
+  .places li:last-child { border-bottom: 1px solid #5c5d5a; }
+  .where { display: block; font-size: var(--t-small); color: #bdbcb5; }
+  .place { display: flex; justify-content: space-between; font-size: clamp(2.5rem, 6.3vw, 6.5rem); font-stretch: 75%; font-weight: 700; line-height: 1.02; letter-spacing: -0.035em; }
+  .place b { font-weight: 400; }
+  .ciao .places { order: 1; }
+
+  @media (min-width: 48rem) {
+    .intro h2 { grid-column: 1 / span 6; }
+    .intro .lead { grid-column: 7 / -1; align-self: end; max-width: 38rem; }
+  }
+  @media (min-width: 60rem) {
+    .ds .copy { grid-column: 1 / span 5; }
+    .menu-sheet { grid-column: 7 / -1; }
+    .ciao .places { grid-column: 1 / span 7; order: 0; }
+    .ciao .copy { grid-column: 9 / -1; }
+  }
+</style>

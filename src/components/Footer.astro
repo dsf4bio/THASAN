@@ -1,0 +1,33 @@
+---
+import { company, products } from '../data/site';
+import Wordmark from './Wordmark.astro';
+const year = new Date().getFullYear();
+---
+<footer>
+  <div class="grid">
+    <div class="mark"><div class="logo"><Wordmark /></div><p lang="en">{company.tagline}</p></div>
+    <ul>
+      {Object.values(products).map((p) => <li><a href={p.url} target="_blank" rel="noopener">{p.name}<span class="sr"> (si apre in una nuova scheda)</span></a></li>)}
+      <li><a href="/privacy">Privacy</a></li>
+    </ul>
+    <p class="copy">© {year} {company.name}</p>
+  </div>
+</footer>
+
+<style>
+  footer { background: var(--graphite); color: var(--paper); padding-block: clamp(2.5rem, 4vw, 4rem); font-size: var(--t-small); }
+  .grid { row-gap: 2rem; align-items: end; }
+  .logo { width: 9rem; margin-bottom: 1rem; }
+  ul { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+  li a { display: block; padding-block: 0.6rem; text-decoration: none; }
+  li a:hover { text-decoration: underline; text-underline-offset: 0.35em; }
+  :focus-visible { outline-color: var(--paper); }
+  .copy { padding-block: 0.6rem; }
+
+  @media (min-width: 48rem) {
+    .mark { grid-column: 1 / span 6; }
+    ul { grid-column: 7 / span 4; }
+    .copy { grid-column: 11 / -1; text-align: right; }
+    .mark p { padding-block: 0.1rem 0.6rem; }
+  }
+</style>

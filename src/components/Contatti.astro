@@ -1,0 +1,58 @@
+---
+import { company as c } from '../data/site';
+const letters = [...c.email];
+---
+<section id="contatti" aria-labelledby="contatti-t">
+  <div class="grid">
+    <h2 id="contatti-t">Parliamo della tua impresa</h2>
+    <p class="lead">Per informazioni sulle soluzioni THASAN, o per raccontarci cosa vorresti migliorare nella tua attività, scrivici.</p>
+    <p class="email-line"><a class="email" href={`mailto:${c.email}`} aria-label={`Scrivi a ${c.email}`}>{letters.map((l) => <span>{l}</span>)}</a></p>
+    <address>
+      <p><strong>{c.name}</strong><br />{c.founder}<br /><span lang="en">{c.role}</span></p>
+      <p>{c.street}<br />{c.postalCode} {c.city} ({c.province})<br />Italia</p>
+    </address>
+  </div>
+</section>
+
+<style>
+  section { background: var(--signal); color: var(--white); padding-block: clamp(4.5rem, 9vw, 9rem) clamp(3rem, 5vw, 5rem); }
+  .grid { row-gap: clamp(2rem, 3vw, 3rem); }
+  :focus-visible { outline-color: var(--white); }
+  .lead { max-width: 36rem; }
+  .email-line { container-type: inline-size; margin-block: clamp(1.5rem, 4vw, 4rem); }
+  .email {
+    display: inline-block;
+    padding-bottom: 0.04em;
+    border-bottom: max(2px, 0.035em) solid;
+    font-size: 15.6cqi;
+    white-space: nowrap;
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+  /* le lettere si allargano come nel logotipo */
+  .email span:nth-child(-n + 2) { font-stretch: 75%; }
+  .email span:nth-child(3) { font-stretch: 78%; }
+  .email span:nth-child(4) { font-stretch: 81%; }
+  .email span:nth-child(5) { font-stretch: 85%; }
+  .email span:nth-child(6) { font-stretch: 89%; }
+  .email span:nth-child(7) { font-stretch: 93%; }
+  .email span:nth-child(8) { font-stretch: 98%; }
+  .email span:nth-child(9) { font-stretch: 103%; }
+  .email span:nth-child(10) { font-stretch: 108%; }
+  .email span:nth-child(11) { font-stretch: 113%; }
+  .email span:nth-child(12) { font-stretch: 117%; }
+  .email span:nth-child(n + 13) { font-stretch: 125%; }
+  .email:hover { border-color: transparent; }
+  address { display: grid; gap: 1.5rem var(--gap); }
+  strong { font-weight: 600; }
+
+  @media (min-width: 48rem) {
+    h2 { grid-column: 1 / span 6; }
+    .lead { grid-column: 7 / -1; align-self: end; }
+    address { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    address p { grid-column: span 6; }
+  }
+</style>

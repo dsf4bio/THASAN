@@ -1,0 +1,33 @@
+---
+import { company } from '../data/site';
+---
+<section id="azienda" class="grid" aria-labelledby="azienda-t">
+  <h2 id="azienda-t">Un’azienda tecnologica con prodotti propri</h2>
+  <div class="founder">
+    <p class="name">{company.founder}</p>
+    <p lang="en">{company.role}</p>
+  </div>
+  <div class="text">
+    <p class="lead">THASAN sviluppa prodotti digitali, software e automazioni per le imprese. Lavoriamo con ristoranti, strutture ricettive, stabilimenti balneari e piccole e medie imprese.</p>
+    <p>Partiamo da problemi pratici: un’informazione da aggiornare in più posti, un ordine che passa di mano troppe volte, un documento che esiste solo su carta. Software, sistemi digitali e automazione servono quando tolgono di mezzo problemi così.</p>
+    <p>Da qui sono nati DS Service e Ciaorder, due prodotti distinti che portiamo avanti in prima persona. THASAN è l’azienda che li riunisce e ne guida lo sviluppo nel lungo periodo.</p>
+  </div>
+</section>
+
+<style>
+  section { padding-block: var(--section); row-gap: clamp(2.5rem, 5vw, 5rem); }
+  .text { display: grid; gap: 1.25rem; max-width: 40rem; }
+  .text .lead { margin-bottom: 0.5rem; }
+  .founder { order: 1; padding-top: 1rem; border-top: 1px solid var(--graphite); }
+  .name { font-size: var(--t-item); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
+
+  @media (min-width: 48rem) {
+    h2 { grid-column: 1 / span 10; }
+    .founder { grid-column: 1 / span 4; order: 0; align-self: end; }
+    .text { grid-column: 6 / -1; }
+  }
+  @media (min-width: 64rem) {
+    .founder { grid-column: 1 / span 3; }
+    .text { grid-column: 7 / -1; }
+  }
+</style>

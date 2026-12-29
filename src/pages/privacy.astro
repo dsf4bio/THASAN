@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import { company as c, products } from '../data/site';
+const updated = '29 dicembre 2026';
+---
+<Base title="Privacy · THASAN" description="Quali dati vengono trattati quando visiti thasan.eu o scrivi a THASAN.">
+  <article class="grid">
+    <header>
+      <h1>Privacy</h1>
+      <p class="lead">Questo sito presenta THASAN e i suoi prodotti. Non ha moduli, registrazioni, statistiche di visita, pubblicità o cookie. Restano due situazioni in cui vengono trattati dei dati: i registri tecnici del server e le email che scegli di inviarci.</p>
+      <p>Aggiornata il {updated}</p>
+    </header>
+
+    <div class="text">
+      <section>
+        <h2>Titolare del trattamento</h2>
+        <p>{c.name}, {c.founder}<br />{c.street}, {c.postalCode} {c.city} ({c.province}), Italia<br /><a class="link" href={`mailto:${c.email}`}>{c.email}</a></p>
+      </section>
+      <section>
+        <h2>Registri tecnici</h2>
+        <p>Il sito è ospitato da Vercel Inc. Per consegnare le pagine e proteggere il servizio, i suoi server ricevono e possono registrare alcuni dati tecnici di ogni richiesta: indirizzo IP, data e ora, pagina richiesta, tipo di browser e dispositivo.</p>
+        <p>Usiamo questi dati solo per il funzionamento e la sicurezza del sito (legittimo interesse, art. 6, par. 1, lett. f del Regolamento UE 2016/679). Non li colleghiamo alla tua identità e non li usiamo per profilarti. La durata di conservazione dipende dalle impostazioni del fornitore.</p>
+        <p>Vercel ha sede negli Stati Uniti, quindi i dati possono essere trattati fuori dallo Spazio economico europeo. Le garanzie applicate sono descritte nella <a class="link" href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener">documentazione di Vercel</a>.</p>
+      </section>
+      <section>
+        <h2>Email</h2>
+        <p>Se ci scrivi, trattiamo il tuo indirizzo e quello che contiene il messaggio, per risponderti e dare seguito alla richiesta (art. 6, par. 1, lett. b e f). La casella è gestita tramite Hostinger. Conserviamo la corrispondenza per il tempo necessario a gestire la richiesta e gli eventuali rapporti che ne derivano, salvo obblighi di legge.</p>
+        <p>Scriverci è una tua scelta. Ti chiediamo di non inviare dati sensibili che non servono alla richiesta.</p>
+      </section>
+      <section>
+        <h2>Cookie e strumenti di terze parti</h2>
+        <p>Il sito non imposta cookie e non carica contenuti da altri siti: caratteri, immagini e codice sono ospitati insieme alle pagine.</p>
+        <p>I collegamenti a <a class="link" href={products.dsService.url} target="_blank" rel="noopener">{products.dsService.name}</a> e <a class="link" href={products.ciaorder.url} target="_blank" rel="noopener">{products.ciaorder.name}</a> portano a siti separati, ciascuno con la propria informativa.</p>
+      </section>
+      <section>
+        <h2>I tuoi diritti</h2>
+        <p>Puoi chiederci di accedere ai tuoi dati, correggerli, cancellarli, limitarne l’uso o riceverne una copia, e puoi opporti al trattamento basato sul legittimo interesse. Scrivi a <a class="link" href={`mailto:${c.email}`}>{c.email}</a>. Puoi anche presentare reclamo al <a class="link" href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
+      </section>
+    </div>
+  </article>
+</Base>
+
+<style>
+  article { padding-block: clamp(3rem, 7vw, 7rem) var(--section); row-gap: clamp(3rem, 6vw, 6rem); }
+  header { display: grid; gap: 1.5rem; max-width: 46rem; }
+  header .lead + p { color: var(--charcoal); font-size: var(--t-small); }
+  .text section { display: grid; gap: 1rem var(--gap); padding-block: 2rem; border-top: 1px solid var(--line); }
+  .text h2 { font-size: var(--t-item); line-height: 1.2; letter-spacing: -0.02em; }
+  .text p { max-width: 42rem; }
+
+  @media (min-width: 48rem) {
+    .text section { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .text h2 { grid-column: 1 / span 4; grid-row: 1 / span 4; }
+    .text p { grid-column: 6 / -1; }
+  }
+</style>

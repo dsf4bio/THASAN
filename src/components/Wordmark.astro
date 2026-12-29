@@ -1,0 +1,21 @@
+---
+import data from '../data/wordmark.json';
+
+interface Props {
+  version?: 'largo' | 'alto';
+  animated?: boolean;
+}
+const { version = 'largo', animated = false } = Astro.props;
+const { width, height, letters } = data[version];
+// la S sporge di poco sopra e sotto le altre lettere
+const bleed = 26;
+---
+<svg
+  class:list={[`wm-${version}`, { 'is-animated': animated }]}
+  viewBox={`0 ${-bleed} ${width} ${height + bleed * 2}`}
+  fill="currentColor"
+  aria-hidden="true"
+  focusable="false"
+>
+  {letters.map((l) => <path d={l.to} />)}
+</svg>

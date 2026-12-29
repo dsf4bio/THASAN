@@ -1,0 +1,127 @@
+---
+import { company, nav } from '../data/site';
+import Wordmark from './Wordmark.astro';
+
+interface Props { home?: boolean }
+const { home = false } = Astro.props;
+---
+<header class:list={['site-header', { home }]}>
+  <div class="bar">
+    <div class="brand">
+      <a class="logo" href="/" aria-label={`${company.name}, pagina iniziale`}><Wordmark /></a>
+      {home && <p class="descriptor">Tecnologia per le imprese</p>}
+    </div>
+    <nav class="inline" aria-label="Principale">
+      <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+    </nav>
+    <button class="toggle" type="button" popovertarget="menu">Menu</button>
+  </div>
+</header>
+
+<div class="menu" id="menu" popover>
+  <div class="menu-top">
+    <span class="menu-logo"><Wordmark /></span>
+    <button class="toggle" type="button" popovertarget="menu" popovertargetaction="hide">Chiudi</button>
+  </div>
+  <nav aria-label="Menu">
+    <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+  </nav>
+  <a class="link" href={`mailto:${company.email}`}>{company.email}</a>
+</div>
+
+<script>
+  // chi sceglie una voce va alla sezione: il menu si chiude da solo
+  const menu = document.getElementById('menu');
+  menu?.addEventListener('click', (e) => {
+    if ((e.target as Element).closest('a')) menu.hidePopover();
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--paper);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 105rem;
+    height: var(--header);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .brand { display: grid; align-items: center; }
+  .brand > * { grid-area: 1 / 1; }
+  .logo { display: block; width: 6.25rem; padding-block: 0.6rem; }
+  .descriptor { display: none; font-size: var(--t-small); }
+
+  .inline ul { display: flex; gap: clamp(1.25rem, 2.4vw, 2.5rem); }
+  .inline a {
+    display: block;
+    padding-block: 0.6rem;
+    font-size: var(--t-small);
+    text-decoration: none;
+  }
+  .inline a:hover { text-decoration: underline; text-underline-offset: 0.4em; }
+
+  .toggle {
+    display: none;
+    min-height: 2.75rem;
+    margin-right: -0.75rem;
+    padding: 0 0.75rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  /* Nella home il logotipo grande è già in pagina: quello piccolo prende il posto
+     del descrittore quando il primo esce dallo schermo. */
+  @supports (animation-timeline: scroll()) {
+    .home .logo { animation: show linear both; }
+    .home .descriptor { display: block; animation: hide linear both; white-space: nowrap; }
+    /* regole separate: unite alla scorciatoia "animation" i browser le scartano */
+    .home .brand .logo { animation-timeline: scroll(root); animation-range: 14rem 20rem; }
+    .home .brand .descriptor { animation-timeline: scroll(root); animation-range: 8rem 14rem; }
+    .home .brand .logo:focus-visible { animation: none; background: var(--paper); z-index: 1; }
+    @keyframes show { from { opacity: 0; pointer-events: none; } }
+    @keyframes hide { to { opacity: 0; visibility: hidden; } }
+  }
+
+  .menu {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    padding: 0 var(--gutter) 2rem;
+    border: 0;
+    background: var(--graphite);
+    color: var(--paper);
+  }
+  .menu:popover-open { display: flex; flex-direction: column; }
+  .menu-top { display: flex; align-items: center; justify-content: space-between; height: var(--header); flex: none; }
+  .menu-logo { width: 6.25rem; }
+  .menu nav { margin-block: auto; }
+  .menu li a {
+    display: block;
+    padding-block: 0.35rem;
+    font-size: clamp(2.25rem, 11vw, 3.5rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+    text-decoration: none;
+  }
+  .menu .link { align-self: start; padding-block: 0.5rem; }
+
+  @media (max-width: 47.99rem) {
+    .inline { display: none; }
+    .toggle { display: block; }
+  }
+</style>

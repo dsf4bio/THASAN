@@ -1,0 +1,23 @@
+{
+  "name": "thasan",
+  "private": true,
+  "type": "module",
+  "description": "Sito istituzionale di THASAN",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "wordmark": "node tools/wordmark-css.mjs",
+    "dev": "npm run wordmark && astro dev",
+    "build": "npm run wordmark && astro build",
+    "preview": "astro preview",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/mona-sans": "^6.0.1",
+    "astro": "^7.5.4"
+  },
+  "devDependencies": {
+    "qrcode-generator": "^2.0.4"
+  }
+}

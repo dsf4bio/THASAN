@@ -1,0 +1,43 @@
+---
+import { company } from '../data/site';
+import Wordmark from './Wordmark.astro';
+---
+<section class="hero grid" aria-labelledby="titolo">
+  <div class="mark">
+    <div class="wide"><Wordmark version="largo" animated /></div>
+    <div class="tall"><Wordmark version="alto" animated /></div>
+  </div>
+  <h1 id="titolo"><span class="sr">{company.name}. </span><span lang="en">Your Business, <br />Evolved</span></h1>
+  <div class="intro">
+    <p class="lead">Tecnologia, software e soluzioni digitali per le imprese che vogliono lavorare meglio, operare con più efficienza ed evolvere.</p>
+    <p class="actions">
+      <a class="button" href="#soluzioni">Scopri le nostre soluzioni</a>
+      <a class="link" href="#contatti">Contatta THASAN</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    min-height: calc(100svh - var(--header));
+    grid-template-rows: auto 1fr;
+    align-items: end;
+    padding-block: clamp(0.5rem, 1.5vw, 1.5rem) clamp(1.5rem, 4.5svh, 4rem);
+    row-gap: clamp(1.75rem, 5svh, 5rem);
+  }
+  .mark { align-self: start; }
+  .wide { display: none; }
+  .intro { display: grid; gap: 2rem; max-width: 34rem; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
+  .actions .link { padding-block: 0.6rem; font-weight: 500; }
+
+  @media (max-width: 47.99rem) {
+    .hero { grid-template-rows: auto 1fr auto; row-gap: 2.25rem; }
+  }
+  @media (min-width: 48rem) {
+    .wide { display: block; }
+    .tall { display: none; }
+    h1 { grid-column: 1 / span 7; }
+    .intro { grid-column: 8 / -1; }
+  }
+</style>

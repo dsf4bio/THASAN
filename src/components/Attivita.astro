@@ -1,0 +1,37 @@
+---
+const areas = [
+  ['Software e soluzioni digitali', 'Applicazioni e strumenti progettati attorno a un’esigenza precisa.'],
+  ['Digitalizzazione d’impresa', 'Il passaggio al digitale di materiali e procedure che oggi passano dalla carta, dalla voce o da file sparsi.'],
+  ['Piattaforme digitali', 'Prodotti online che collegano un’attività ai suoi clienti. DS Service e Ciaorder appartengono a quest’area.'],
+  ['Ottimizzazione dei processi', 'Osservare come si svolge il lavoro e togliere i passaggi inutili, prima di aggiungere nuovi strumenti.'],
+  ['Integrazione tecnologica', 'Strumenti diversi che si scambiano i dati, dove i sistemi già in uso lo permettono.'],
+  ['Automazione', 'Le operazioni ripetitive le svolge il software, così chi lavora può dedicarsi ai clienti.'],
+];
+---
+<section id="attivita" aria-labelledby="attivita-t">
+  <div class="grid">
+    <h2 id="attivita-t">Di cosa ci occupiamo</h2>
+    <ul>
+      {areas.map(([name, text]) => (
+        <li>
+          <h3>{name}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  section { background: var(--stone); padding-block: var(--section); }
+  .grid { row-gap: clamp(2.5rem, 5vw, 5rem); }
+  li { display: grid; gap: 0.5rem var(--gap); padding-block: clamp(1.25rem, 2vw, 1.875rem); border-top: 1px solid color-mix(in srgb, var(--graphite) 28%, transparent); }
+  li:last-child { border-bottom: 1px solid color-mix(in srgb, var(--graphite) 28%, transparent); }
+  li p { max-width: 34rem; }
+
+  @media (min-width: 48rem) {
+    li { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: baseline; }
+    li h3 { grid-column: 1 / span 6; }
+    li p { grid-column: 7 / -1; }
+  }
+</style>

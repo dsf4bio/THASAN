@@ -1,0 +1,73 @@
+---
+import '../styles/global.css';
+import font from '@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2?url';
+import { company, products } from '../data/site';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  home?: boolean;
+  noindex?: boolean;
+}
+const { title, description = company.description, home = false, noindex = false } = Astro.props;
+const canonical = new URL(home ? '/' : Astro.url.pathname.replace(/\.html$/, ''), Astro.site).href;
+const image = new URL('/og.png', Astro.site).href;
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${Astro.site}#organization`,
+  name: company.name,
+  slogan: company.tagline,
+  url: Astro.site?.href,
+  logo: new URL('/icon-512.png', Astro.site).href,
+  description: company.description,
+  email: company.email,
+  founder: { '@type': 'Person', name: company.founder, jobTitle: company.role },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: company.street,
+    postalCode: company.postalCode,
+    addressLocality: company.city,
+    addressRegion: company.province,
+    addressCountry: 'IT',
+  },
+  brand: Object.values(products).map((p) => ({ '@type': 'Brand', name: p.name, url: p.url })),
+};
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#f3f2ee" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={company.name} />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="THASAN. Your Business, Evolved" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {home && <script is:inline type="application/ld+json" set:html={JSON.stringify(organization)} />}
+  </head>
+  <body>
+    <a class="skip" href="#contenuto">Vai al contenuto</a>
+    <Header home={home} />
+    <main id="contenuto" tabindex="-1"><slot /></main>
+    <Footer />
+  </body>
+</html>
